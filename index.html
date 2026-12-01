@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060914">
+<title>SHIELD INSURANCE</title>
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: فخامة عالمية هادية — شركة تأمين بتحمي ثروات ومشاريع كبيرة
+   IDEA: نظرة من طائرة خاصة على مدينة ناطحات سحاب وقت الغروب
+   PICTURE: مدينة ثلاثية الأبعاد بتتحرك تحتك، وطائرة خاصة بيضاء بخط ذهبي بتعبر السما
+   COLOUR and TYPE: ليلي أزرق غامق، ذهبي كهرماني من الغروب، Cinzel للعلامة، Noto Kufi وIBM Plex للعربي
+   LAYOUT: مشهد بملء الشاشة، بعدين ألبوم المنتجات، بعدين البابين، كيف نشتغل، تواصل */
+:root{color-scheme:dark;--bg:#060914;--c1:#ff7a1a;--c2:#ffc23d;--gold:#e9c46a;--t2:rgba(255,255,255,.72);--t3:rgba(255,255,255,.45);--spring:cubic-bezier(.34,1.56,.64,1);--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:#fff;font:16px/1.65 'IBM Plex Sans Arabic','Inter',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+html[dir=ltr] body{font-family:'Inter','IBM Plex Sans Arabic',sans-serif}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:30;transition:background .5s,backdrop-filter .5s,border-color .5s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(6,9,20,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-color:rgba(255,255,255,.07)}
+.nav .wrap{display:flex;align-items:center;gap:18px;height:74px}
+.logo{display:flex;align-items:center;gap:11px;font-family:'Cinzel',serif;font-weight:800;letter-spacing:6px;font-size:18px}
+.logo svg{width:30px;height:35px;filter:drop-shadow(0 0 14px rgba(255,170,40,.7))}
+.logo small{display:block;font-size:8.5px;letter-spacing:5px;color:var(--gold);margin-top:-2px}
+.links{display:flex;gap:24px;margin-inline-start:24px;font-size:14.5px;color:var(--t2)}
+.links a{position:relative;padding:6px 0}.links a::after{content:"";position:absolute;bottom:0;inset-inline:0;height:1.5px;background:var(--c2);transform:scaleX(0);transition:transform .4s var(--ease)}.links a:hover::after{transform:scaleX(1)}
+.grow{flex:1}
+.lang{display:flex;padding:3px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px)}
+.lang button{padding:6px 12px;border-radius:9px;font:700 12.5px Inter,sans-serif;color:var(--t2);min-height:34px}
+.lang button.on{background:linear-gradient(135deg,var(--c2),var(--c1));color:#0a0a12}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 22px;border-radius:16px;font-weight:700;font-size:15px;transition:transform .4s var(--spring),box-shadow .4s,background .3s;position:relative;overflow:hidden;white-space:nowrap}
+.btn:active{transform:scale(.95)}
+.btn.gold{color:#0a0a12;background:linear-gradient(135deg,var(--c2),var(--c1));box-shadow:0 16px 40px -14px var(--c1),inset 0 1px 0 rgba(255,255,255,.6)}
+.btn.gold::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-130%);animation:sheen 5s ease-in-out infinite}
+@keyframes sheen{0%,65%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+.btn.glass{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.btn.glass:hover{background:rgba(255,255,255,.16)}
+/* hero scene */
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;isolation:isolate}
+#city{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.jet{position:absolute;left:0;top:0;width:min(560px,62vw);z-index:-1;will-change:transform;pointer-events:none;filter:drop-shadow(0 26px 30px rgba(0,0,0,.55))}
+.jet .trail{position:absolute;top:30%;left:96%;width:120%;height:5px;border-radius:5px;background:linear-gradient(90deg,rgba(255,255,255,.55),rgba(255,255,255,0));filter:blur(2px)}
+.jet .trail.b{top:36%;opacity:.6;width:90%}
+.jet svg{position:relative;width:100%;height:auto}
+.scrim{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,9,20,.55) 0%,rgba(6,9,20,0) 22%,rgba(6,9,20,0) 50%,rgba(6,9,20,.78) 80%,var(--bg) 100%)}
+.hero-copy{position:absolute;inset-inline:0;bottom:clamp(40px,9vh,110px);z-index:2}
+.badge{display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border-radius:99px;font-size:13.5px;font-weight:600;color:#ffe3a3;background:rgba(255,194,61,.1);border:1px solid rgba(255,194,61,.35);backdrop-filter:blur(10px)}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--c2);box-shadow:0 0 10px var(--c2);animation:blink 2s infinite}
+@keyframes blink{50%{opacity:.3}}
+.wordmark{font-family:'Cinzel',serif;font-weight:800;letter-spacing:clamp(8px,2vw,22px);font-size:clamp(40px,8vw,110px);line-height:1;margin-top:18px;background:linear-gradient(180deg,#fff 30%,#f3d49a 75%,#c98a2a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 10px 30px rgba(0,0,0,.5))}
+.wordsub{font-family:'Cinzel',serif;letter-spacing:clamp(6px,1.6vw,18px);font-size:clamp(12px,1.6vw,19px);color:var(--gold);margin-top:6px}
+.hero h1{font-family:'Noto Kufi Arabic','Inter',sans-serif;font-size:clamp(22px,2.8vw,34px);line-height:1.35;margin-top:22px;max-width:30ch;text-wrap:balance}
+html[dir=ltr] .hero h1{font-family:'Inter',sans-serif;font-weight:700}
+.hero p{color:var(--t2);max-width:52ch;margin-top:8px;font-size:16.5px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.scroll-cue{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);width:26px;height:42px;border-radius:14px;border:1.5px solid rgba(255,255,255,.4);z-index:2}
+.scroll-cue::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:cue 1.8s infinite}
+@keyframes cue{to{transform:translateY(14px);opacity:0}}
+.reveal-in{animation:up 1.4s var(--ease) both}.d1{animation-delay:.15s}.d2{animation-delay:.3s}.d3{animation-delay:.45s}.d4{animation-delay:.6s}
+@keyframes up{from{opacity:0;transform:translateY(30px);filter:blur(8px)}}
+/* stats strip */
+.strip{border-block:1px solid rgba(255,255,255,.08);background:linear-gradient(90deg,rgba(255,194,61,.05),rgba(255,255,255,.02),rgba(255,194,61,.05))}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding-block:22px}
+.strip div{text-align:center}.strip b{display:block;font:800 clamp(20px,2.4vw,28px) Inter,sans-serif;color:var(--c2)}.strip span{color:var(--t2);font-size:13.5px}
+/* album */
+.band{padding:clamp(56px,8vw,110px) 0}
+.band h2{font-family:'Noto Kufi Arabic','Inter',sans-serif;font-size:clamp(28px,3.6vw,42px);line-height:1.2;text-align:center;text-wrap:balance}
+html[dir=ltr] .band h2{font-family:'Inter',sans-serif;font-weight:800}
+.band .lead{text-align:center;color:var(--t2);margin:10px auto 0;max-width:60ch}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:40px calc(50% - 150px) 50px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.slot{flex:0 0 300px;scroll-snap-align:center;display:grid;place-items:center;perspective:1200px}
+.acard{width:280px;height:420px;position:relative;transform-style:preserve-3d;transition:transform .2s linear;cursor:pointer}
+.inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .9s var(--spring)}
+.acard.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:28px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:22px;display:flex;flex-direction:column;
+  background:linear-gradient(165deg,color-mix(in srgb,var(--k) 34%,#0c1022),#080b18 72%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--k) 55%,transparent),inset 0 1px 0 rgba(255,255,255,.25),0 40px 80px -36px #000,0 0 70px -36px var(--k)}
+.face::after{content:"";position:absolute;inset:-40%;pointer-events:none;background:linear-gradient(115deg,transparent 44%,rgba(255,255,255,.16) 50%,transparent 56%);animation:sweep 7s ease-in-out infinite}
+@keyframes sweep{0%{transform:translateX(-60%)}55%,100%{transform:translateX(60%)}}
+.back{transform:rotateY(180deg)}
+.face .no{font:700 12px Inter,sans-serif;letter-spacing:3px;color:color-mix(in srgb,var(--k) 70%,#fff)}
+.art{flex:1;display:grid;place-items:center;margin:6px -10px}.art svg{width:100%;height:100%;max-height:210px;filter:drop-shadow(0 18px 28px rgba(0,0,0,.6))}
+.face h3{font-family:'Noto Kufi Arabic','Inter',sans-serif;font-size:24px;line-height:1.25}
+.face .s{color:var(--t2);font-size:14px;margin-top:4px}
+.tap{margin-top:14px;font-size:12.5px;color:var(--t3)}
+.back h3{font-size:21px;margin:12px 0 10px}
+.back ul{list-style:none;display:flex;flex-direction:column;gap:9px;font-size:14px;color:rgba(255,255,255,.86);flex:1}
+.back li{display:flex;gap:9px}.back li::before{content:"";flex:none;width:7px;height:7px;margin-top:9px;border-radius:2px;transform:rotate(45deg);background:var(--k);box-shadow:0 0 8px var(--k)}
+.back .btn{width:100%}
+.arrows{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:-18px}
+.arrows button{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
+.dots{display:flex;gap:7px}.dots i{width:8px;height:8px;border-radius:5px;background:rgba(255,255,255,.25);transition:all .45s var(--spring)}.dots i.on{width:26px;background:linear-gradient(90deg,var(--c2),var(--c1))}
+html[dir=rtl] .arrows svg.prev{transform:scaleX(-1)}html[dir=ltr] .arrows svg.next{transform:scaleX(-1)}
+/* doors */
+.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:34px}
+.door{position:relative;overflow:hidden;isolation:isolate;padding:30px;border-radius:30px;min-height:330px;display:flex;flex-direction:column;gap:14px;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02)),#0a0e1d;border:1px solid rgba(255,255,255,.1);transition:transform .6s var(--spring),border-color .4s}
+.door:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--k) 60%,transparent)}
+.door .glow{position:absolute;z-index:-1;width:320px;height:320px;border-radius:50%;background:var(--k);filter:blur(90px);opacity:.25;inset-inline-end:-80px;top:-100px}
+.door .ic{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;color:#0a0a12;background:linear-gradient(135deg,color-mix(in srgb,var(--k) 55%,#fff),var(--k));box-shadow:0 14px 34px -12px var(--k)}
+.door h3{font-family:'Noto Kufi Arabic','Inter',sans-serif;font-size:26px}
+.door ul{list-style:none;color:var(--t2);display:flex;flex-direction:column;gap:7px;font-size:15px;flex:1}
+.door li::before{content:"✓";color:var(--k);font-weight:800;margin-inline-end:8px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:34px}
+.step{padding:24px;border-radius:24px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.step b{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;margin-bottom:14px;font:800 18px Inter,sans-serif;color:#0a0a12;background:linear-gradient(135deg,var(--c2),var(--c1))}
+.step h4{font-size:18px;margin-bottom:6px}.step p{color:var(--t2);font-size:15px}
+.contact{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:26px}
+.contact .item{display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.contact small{display:block;color:var(--t3);font-size:12.5px}.contact b{font-family:Inter,sans-serif;direction:ltr;unicode-bidi:isolate}
+footer{padding:26px 0 34px;text-align:center;color:var(--t3);font-size:13px;border-top:1px solid rgba(255,255,255,.06)}
+.rev{opacity:0;transform:translateY(30px);transition:opacity 1s var(--ease),transform 1s var(--ease)}.rev.in{opacity:1;transform:none}
+@media(max-width:900px){.links{display:none}}
+@media(max-width:820px){.doors,.steps{grid-template-columns:1fr}.door{min-height:0}.strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.nav .btn.glass{display:none}}
+@media(max-width:600px){.track{padding-inline:calc(50% - 135px)}.slot{flex-basis:270px}.acard{width:250px;height:390px}.logo small{display:none}.nav .btn.gold{display:none}.hero p{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav class="nav" id="nav"><div class="wrap">
+  <a class="logo" href="#top"><svg viewBox="0 0 60 70"><use href="#sh"/></svg><span>SHIELD<small>INSURANCE</small></span></a>
+  <div class="links"><a href="#products" data-t="nProducts"></a><a href="#doors" data-t="nDoors"></a><a href="#how" data-t="nHow"></a><a href="#contact" data-t="nContact"></a></div>
+  <span class="grow"></span>
+  <div class="lang"><button data-lang="ar">عربي</button><button data-lang="en">EN</button></div>
+  <a class="btn glass" href="team.html" data-t="team"></a>
+  <a class="btn gold" href="customer.html" data-t="services"></a>
+</div></nav>
+
+<header class="hero" id="top">
+  <canvas id="city" aria-hidden="true"></canvas>
+  <div class="jet" id="jet" aria-hidden="true">
+    <span class="trail"></span><span class="trail b"></span>
+    <svg viewBox="0 0 620 210">
+      <defs>
+        <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#eef2f8"/><stop offset="1" stop-color="#9aa7bd"/></linearGradient>
+        <linearGradient id="gstripe" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f6dc9a"/><stop offset=".5" stop-color="#d9a441"/><stop offset="1" stop-color="#a8761f"/></linearGradient>
+        <linearGradient id="wingG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe5ee"/><stop offset="1" stop-color="#7f8aa0"/></linearGradient>
+        <linearGradient id="glassG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b2a48"/><stop offset="1" stop-color="#4a6a9a"/></linearGradient>
+      </defs>
+      <path d="M262 118 L350 120 L470 186 L440 190 Z" fill="#5d6880"/>
+      <path d="M470 76 L548 12 L582 10 L556 82 Z" fill="url(#wingG)"/>
+      <path d="M522 16 L612 6 L616 14 L540 26 Z" fill="url(#wingG)"/>
+      <path d="M548 14 L590 10" stroke="url(#gstripe)" stroke-width="3"/>
+      <ellipse cx="452" cy="70" rx="50" ry="15" fill="url(#wingG)"/><ellipse cx="404" cy="70" rx="7" ry="13" fill="#1b2235"/>
+      <path d="M440 82 L470 96" stroke="#8e9ab0" stroke-width="7"/>
+      <path d="M16 106 C34 90 78 82 140 80 L468 78 C506 78 530 86 552 94 L566 100 C544 110 508 114 470 114 L140 120 C80 120 36 116 16 106 Z" fill="url(#body)"/>
+      <path d="M24 108 C60 112 100 114 140 113 L470 108 C510 106 540 102 562 99" stroke="url(#gstripe)" stroke-width="4" fill="none"/>
+      <path d="M52 94 C64 86 84 83 104 83 L102 93 Z" fill="url(#glassG)"/>
+      
+      <g id="wins" fill="url(#glassG)"></g>
+      <path d="M232 112 L346 114 L478 176 L446 180 Z" fill="url(#wingG)"/>
+      <path d="M446 180 L478 176 L486 160 L478 158 Z" fill="url(#gstripe)"/>
+      <circle class="nav-r" cx="480" cy="175" r="3.4" fill="#ff3b3b"/>
+      <circle class="strobe" cx="582" cy="10" r="3" fill="#fff"/>
+    </svg>
+  </div>
+  <div class="scrim"></div>
+  <div class="hero-copy"><div class="wrap">
+    <span class="badge reveal-in"><i></i><span data-t="badge"></span></span>
+    <div class="wordmark reveal-in d1">SHIELD</div>
+    <div class="wordsub reveal-in d1">INSURANCE</div>
+    <h1 class="reveal-in d2" data-t="h1"></h1>
+    <p class="reveal-in d3" data-t="heroP"></p>
+    <div class="cta reveal-in d4"><a class="btn gold" href="customer.html#quote" data-t="quote"></a><a class="btn glass" href="customer.html" data-t="services2"></a></div>
+  </div></div>
+  <span class="scroll-cue" aria-hidden="true"></span>
+</header>
+
+<section class="strip"><div class="wrap" id="strip"></div></section>
+
+<section class="band" id="products">
+  <div class="wrap"><h2 class="rev" data-t="prodH"></h2><p class="lead rev" data-t="prodP"></p></div>
+  <div class="track" id="track" tabindex="0" aria-label="Insurance products"></div>
+  <div class="arrows"><button id="prev" aria-label="Previous"><svg class="prev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg></button><div class="dots" id="dots"></div><button id="next" aria-label="Next"><svg class="next" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg></button></div>
+</section>
+
+<section class="band" id="doors" style="padding-top:20px"><div class="wrap">
+  <h2 class="rev" data-t="doorsH"></h2><p class="lead rev" data-t="doorsP"></p>
+  <div class="doors">
+    <a class="door rev" href="customer.html" style="--k:#ffb300"><span class="glow"></span><span class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+      <h3 data-t="dC"></h3><ul data-list="dCl"></ul><span class="btn gold" data-t="dCb"></span></a>
+    <a class="door rev" href="team.html" style="--k:#ff7a1a"><span class="glow"></span><span class="ic"><svg width="30" height="34" viewBox="0 0 60 70"><path d="M30 2 L56 11 V33 C56 50 45 61 30 68 C15 61 4 50 4 33 V11 Z" fill="#0a0a12"/></svg></span>
+      <h3 data-t="dT"></h3><ul data-list="dTl"></ul><span class="btn glass" data-t="dTb"></span></a>
+  </div>
+</div></section>
+
+<section class="band" id="how" style="padding-top:20px"><div class="wrap"><h2 class="rev" data-t="howH"></h2><div class="steps" id="steps"></div></div></section>
+
+<section class="band" id="contact" style="padding-top:20px"><div class="wrap">
+  <h2 class="rev" data-t="cH"></h2><p class="lead rev" data-t="cP"></p>
+  <div class="contact rev">
+    <a class="item" id="waLink" href="#" target="_blank" rel="noopener"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#25d366" stroke-width="2"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/></svg><div><small data-t="wa"></small><b id="ph1"></b></div></a>
+    <div class="item"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffc23d" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><div><small data-t="loc"></small><b data-t="city"></b></div></div>
+  </div>
+</div></section>
+<footer><span data-t="foot"></span></footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#ff7a1a"/></linearGradient>
+  <g id="sh"><path d="M30 2 L56 11 V33 C56 50 45 61 30 68 C15 61 4 50 4 33 V11 Z" fill="url(#gg)"/><path d="M30 2 V68 C15 61 4 50 4 33 V11 Z" fill="#fff" opacity=".2"/><path d="M30 8 L50 15 V33 C50 46 42 55 30 61 C18 55 10 46 10 33 V15 Z" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="1.2"/></g>
+</defs></svg>
+
+<script src="shield-data.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const T={
+ar:{nProducts:'منتجاتنا',nDoors:'البوابات',nHow:'كيف نشتغل',nContact:'تواصل',team:'بوابة الفريق',services:'خدمات الزبائن',services2:'تصفّح خدماتنا',badge:'وكالة تأمين · رام الله · فلسطين',
+ h1:'حماية تليق بطموحك… من بيتك لأكبر مشاريعك',heroP:'سيارات، سفر، ممتلكات، عمّال وتأمين VIP. عروض من أقوى شركات التأمين، وخدمة بتتابعك من أول يوم لآخر تعويض.',quote:'اطلب عرض سعر',
+ strip:[['4','مجالات تأمين'],['24/7','استقبال طلبات'],['دقيقة','لطلب عرض سعر'],['خطوة بخطوة','متابعة المطالبة']],
+ prodH:'ألبوم الحماية',prodP:'اقلب البطاقة وشوف شو بتشمل كل تغطية.',
+ doorsH:'بابين… وكل واحد إلو تجربته',doorsP:'الزبون بيوصل للخدمات مباشرة بدون تسجيل، والفريق بيستقبل كل طلب بنفس اللحظة.',
+ dC:'خدمات الزبائن',dCl:['اطلب عرض سعر بدقيقة','جدّد بوليصتك قبل ما تخلص','بلّغ عن حادث وقدّم مطالبة','اطلب ملحق: تعديل مركبة، إضافة سائق…','تواصل معنا على واتساب'],dCb:'ادخل للخدمات',
+ dT:'بوابة الفريق',dTl:['غرفة عمليات كاملة: عملاء، بوالص، مطالبات، ملاحق','طلبات الزبائن بترنّ عندك لحظياً','مهام بين المدير والموظفين','الذمم وحسابات الشركات والعمولات','سجل لكل حركة: مين، شو، ومتى'],dTb:'دخول الفريق',
+ howH:'ثلاث خطوات وبتكون محمي',steps:[['اطلب عرضك','عبّي طلب قصير، وبنرجعلك بأفضل عرض من الشركات اللي بنتعامل معها.'],['نصدر وثيقتك','بنرتّب كل الأوراق، وبتوصلك الوثيقة جاهزة.'],['إحنا معك','تجديد، مطالبة، ملحق… بتطلبه من صفحة الخدمات وبنتابعه عنك.']],
+ cH:'تواصل معنا',cP:'فريقنا جاهز يجاوبك على أي سؤال.',wa:'واتساب واتصال',loc:'الموقع',city:'رام الله – فلسطين',foot:'© 2026 SHIELD INSURANCE · كل الحقوق محفوظة',tap:'↻ اكبس على البطاقة لتقلبها',ask:'اطلب عرض سعر',
+ cards:[{k:'car',no:'01',c:'#ff8a1a',t:'تأمين السيارات',s:'إلزامي · ضد الغير · شامل',b:['النظامين الفلسطيني والإسرائيلي','شامل ضد الحوادث والسرقة والحريق','ملاحق: تعديل مركبة، إضافة سائق، رهن','متابعة المطالبة حتى التعويض']},
+  {k:'travel',no:'02',c:'#3fb6c9',t:'تأمين السفر',s:'شنغن · عالمي · عمرة وحج',b:['تأمين صادر فوراً للفيزا','علاج طارئ بالخارج','إلغاء أو تأخير الرحلة','فقدان الأمتعة']},
+  {k:'property',no:'03',c:'#c8894a',t:'الممتلكات والعمال',s:'منازل · محلات · إصابات عمل',b:['حريق وسرقة وأضرار المياه','إصابات العمال بالموقع','مسؤولية مدنية تجاه الغير','حلول للمقاولين والشركات']},
+  {k:'vip',no:'04',c:'#ffc23d',t:'تأمين VIP',s:'باقات عائلية وشخصية مميزة',b:['تغطيات أعلى وحدود أوسع','علاج بالخارج','مدير حساب خاص','أولوية بالمطالبات']}]},
+en:{nProducts:'Products',nDoors:'Portals',nHow:'How it works',nContact:'Contact',team:'Team portal',services:'Customer services',services2:'Browse our services',badge:'Insurance agency · Ramallah · Palestine',
+ h1:'Protection worthy of your ambition, from your home to your biggest projects',heroP:'Motor, travel, property, workers and VIP cover. Offers from leading insurers, and a service that stays with you from day one to the final settlement.',quote:'Request a quote',
+ strip:[['4','Lines of cover'],['24/7','Requests received'],['1 min','To request a quote'],['Step by step','Claim follow-up']],
+ prodH:'The protection album',prodP:'Flip a card to see what each cover includes.',
+ doorsH:'Two doors, two experiences',doorsP:'Customers reach our services directly, no sign-up; the team receives every request instantly.',
+ dC:'Customer services',dCl:['Request a quote in a minute','Renew your policy before it ends','Report an accident and file a claim','Request endorsements: vehicle change, add driver…','Talk to us on WhatsApp'],dCb:'Go to services',
+ dT:'Team portal',dTl:['A full operations room: clients, policies, claims, endorsements','Customer requests ring in instantly','Tasks between managers and staff','Dues, insurer accounts and commissions','An audit trail: who, what and when'],dTb:'Team sign-in',
+ howH:'Three steps to being covered',steps:[['Request a quote','Fill in a short form and we come back with the best offer from our insurers.'],['We issue your policy','We handle the paperwork and deliver your policy ready.'],['We stay with you','Renewals, claims, endorsements: request them from the services page and we follow up.']],
+ cH:'Contact us',cP:'Our team is ready to answer any question.',wa:'WhatsApp & calls',loc:'Location',city:'Ramallah – Palestine',foot:'© 2026 SHIELD INSURANCE · All rights reserved',tap:'↻ Tap the card to flip it',ask:'Request a quote',
+ cards:[{k:'car',no:'01',c:'#ff8a1a',t:'Motor insurance',s:'Compulsory · Third party · Comprehensive',b:['Palestinian and Israeli systems','Comprehensive: accident, theft and fire','Endorsements: vehicle change, add driver, lien','Claim follow-up until settlement']},
+  {k:'travel',no:'02',c:'#3fb6c9',t:'Travel insurance',s:'Schengen · Worldwide · Umrah & Hajj',b:['Issued instantly for visas','Emergency medical abroad','Trip cancellation or delay','Lost baggage']},
+  {k:'property',no:'03',c:'#c8894a',t:'Property & workers',s:'Homes · Shops · Workplace injury',b:['Fire, theft and water damage','Workplace injuries on site','Third-party liability','Plans for contractors and companies']},
+  {k:'vip',no:'04',c:'#ffc23d',t:'VIP insurance',s:'Premium family and personal plans',b:['Higher limits and wider cover','Treatment abroad','A dedicated account manager','Priority claims handling']}]}};
+const ART={
+ car:`<svg viewBox="0 0 240 180"><defs><linearGradient id="ac" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#ff7a1a"/></linearGradient></defs><ellipse cx="120" cy="150" rx="100" ry="10" fill="#000" opacity=".5"/><path d="M28 120 q4-26 30-30 l26-24 q10-8 24-8 h44 q14 0 24 10 l20 22 q30 4 36 26 v14 q0 6-6 6 H34 q-6 0-6-6z" fill="url(#ac)"/><path d="M92 70 h30 v22 H70 z M130 70 h22 q8 0 14 7 l12 15 h-48z" fill="#0b0e1c" opacity=".75"/><circle cx="72" cy="138" r="17" fill="#0b0e1c"/><circle cx="72" cy="138" r="8" fill="#ffe08a"/><circle cx="172" cy="138" r="17" fill="#0b0e1c"/><circle cx="172" cy="138" r="8" fill="#ffe08a"/></svg>`,
+ travel:`<svg viewBox="0 0 240 180"><circle cx="120" cy="92" r="62" fill="none" stroke="#3fb6c9" stroke-width="2" opacity=".6"/><path d="M58 92 h124 M120 30 v124 M70 60 q50 18 100 0 M70 124 q50-18 100 0" stroke="#3fb6c9" stroke-width="1.4" fill="none" opacity=".5"/><path d="M30 120 Q120 10 214 64" stroke="#9ff0f5" stroke-width="2" stroke-dasharray="5 7" fill="none"/><g transform="translate(176 52) rotate(28)"><path d="M-30 0 h52 q10 0 10 5 t-10 5 h-52z" fill="#eafcff"/><path d="M-4 4 l-16 28 h10 l22-28z M-4 4 l-16-24 h10 l22 24z" fill="#3fb6c9"/></g></svg>`,
+ property:`<svg viewBox="0 0 240 180"><ellipse cx="120" cy="156" rx="96" ry="8" fill="#000" opacity=".5"/><rect x="46" y="62" width="64" height="92" rx="4" fill="#c8894a"/><rect x="118" y="34" width="76" height="120" rx="4" fill="#e3a868"/><g fill="#0b0e1c" opacity=".7"><rect x="56" y="74" width="14" height="14" rx="2"/><rect x="84" y="74" width="14" height="14" rx="2"/><rect x="56" y="100" width="14" height="14" rx="2"/><rect x="84" y="100" width="14" height="14" rx="2"/><rect x="130" y="48" width="16" height="16" rx="2"/><rect x="164" y="48" width="16" height="16" rx="2"/><rect x="130" y="76" width="16" height="16" rx="2"/><rect x="164" y="76" width="16" height="16" rx="2"/><rect x="130" y="104" width="16" height="16" rx="2"/><rect x="164" y="104" width="16" height="16" rx="2"/><rect x="146" y="128" width="20" height="26" rx="2"/></g><path d="M24 64 a26 26 0 0 1 52 0 h6 v8 H18 v-8z" fill="#ffc23d"/></svg>`,
+ vip:`<svg viewBox="0 0 240 180"><defs><linearGradient id="av" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#ffc23d"/><stop offset="1" stop-color="#b8790a"/></linearGradient></defs><ellipse cx="120" cy="150" rx="80" ry="8" fill="#000" opacity=".5"/><path d="M56 134 L44 58 L88 92 L120 40 L152 92 L196 58 L184 134 Z" fill="url(#av)"/><rect x="56" y="134" width="128" height="14" rx="4" fill="#b8790a"/><circle cx="44" cy="56" r="8" fill="#fff3c4"/><circle cx="120" cy="38" r="9" fill="#fff3c4"/><circle cx="196" cy="56" r="8" fill="#fff3c4"/><path d="M120 100 l10 12 -10 12 -10-12z" fill="#e5484d"/></svg>`};
+let lang=(()=>{try{return localStorage.getItem('shield_lang')||'ar'}catch{return'ar'}})();
+function render(){const L=T[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  $$('[data-t]').forEach(e=>e.textContent=L[e.dataset.t]);$$('[data-list]').forEach(e=>e.innerHTML=L[e.dataset.list].map(x=>`<li>${esc(x)}</li>`).join(''));
+  $$('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
+  $('#strip').innerHTML=L.strip.map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+  $('#steps').innerHTML=L.steps.map(([h,p],i)=>`<div class="step"><b>${i+1}</b><h4>${esc(h)}</h4><p>${esc(p)}</p></div>`).join('');
+  $('#track').innerHTML=L.cards.map((c,i)=>`<div class="slot"><div class="acard" data-i="${i}" style="--k:${c.c}"><div class="inner">
+    <div class="face"><span class="no">SHIELD · ${c.no}</span><div class="art">${ART[c.k]}</div><h3>${esc(c.t)}</h3><p class="s">${esc(c.s)}</p><span class="tap">${esc(L.tap)}</span></div>
+    <div class="face back"><span class="no">SHIELD · ${c.no}</span><h3>${esc(c.t)}</h3><ul>${c.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><a class="btn gold" href="customer.html#quote-${c.k}">${esc(L.ask)}</a></div></div></div></div>`).join('');
+  $('#dots').innerHTML=L.cards.map(()=>'<i></i>').join('');
+  const SD=window.SHIELD_DATA;$('#ph1').textContent=SD.OFFICE.phone;$('#waLink').href='https://wa.me/'+SD.OFFICE.wa;
+  try{localStorage.setItem('shield_lang',lang)}catch{}
+  requestAnimationFrame(()=>{go(1,'auto');coverflow()})}
+$$('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;render()});
+addEventListener('scroll',()=>$('#nav').classList.toggle('solid',scrollY>40),{passive:true});
+
+/* album */
+const track=$('#track');let cur=0,auto=true;
+function coverflow(){const r=track.getBoundingClientRect(),mid=r.left+r.width/2;let best=0,bd=1e9;
+  $$('.acard').forEach((c,i)=>{const s=c.parentElement.getBoundingClientRect(),d=((s.left+s.width/2)-mid)/s.width,a=Math.min(1.6,Math.abs(d));
+    c.style.transform=`rotateY(${-d*38}deg) translateZ(${-a*90}px) scale(${1-a*.1})`;c.style.opacity=1-a*.35;if(Math.abs(d)<bd){bd=Math.abs(d);best=i}});
+  cur=best;$$('#dots i').forEach((d,i)=>d.classList.toggle('on',i===cur))}
+track.addEventListener('scroll',()=>requestAnimationFrame(coverflow),{passive:true});
+function go(i,b='smooth'){const n=$$('.slot').length;i=(i+n)%n;const s=$$('.slot')[i];if(!s)return;track.scrollTo({left:s.offsetLeft-(track.clientWidth-s.offsetWidth)/2,behavior:b})}
+$('#prev').onclick=()=>{auto=false;go(cur-1)};$('#next').onclick=()=>{auto=false;go(cur+1)};
+track.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();auto=false;go(cur+(((e.key==='ArrowLeft')===(lang==='ar'))?1:-1))}});
+track.addEventListener('pointerdown',()=>auto=false,{passive:true});
+track.addEventListener('click',e=>{if(e.target.closest('a'))return;const c=e.target.closest('.acard');if(!c)return;const i=+c.dataset.i;if(i!==cur){go(i);return}c.classList.toggle('flip')});
+setInterval(()=>{if(auto&&!document.hidden&&!$('.acard.flip')&&track.getBoundingClientRect().top<innerHeight)go(cur+1)},4200);
+addEventListener('resize',coverflow);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+$$('.rev').forEach(x=>io.observe(x));
+
+/* jet cabin windows */
+$('#wins').innerHTML=Array.from({length:12},(_,i)=>`<rect x="${150+i*24}" y="88" width="11" height="9" rx="4"/>`).join('');
+
+/* ===== aerial skyscraper city at golden hour (canvas 3D) ===== */
+const cv=$('#city'),x=cv.getContext('2d');let W,H,DPR,F,HY;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function resize(){const r=cv.getBoundingClientRect();DPR=Math.min(innerWidth<700?1.5:2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*DPR;cv.height=H*DPR;x.setTransform(DPR,0,0,DPR,0,0);F=W<700?Math.max(W,H*1.1)*.9:H*1.02;HY=H*(W<700?.34:.3)}
+const rnd=(a,b)=>a+Math.random()*(b-a);
+function tex(kind){const c=document.createElement('canvas');c.width=64;c.height=768;const g=c.getContext('2d');
+  if(kind==='glass'){const gr=g.createLinearGradient(0,0,0,768);gr.addColorStop(0,'#1a2a4e');gr.addColorStop(.6,'#24345c');gr.addColorStop(1,'#6b4a3a');g.fillStyle=gr;g.fillRect(0,0,64,768);
+    g.fillStyle='rgba(255,180,90,.22)';g.fillRect(0,0,22,768);for(let xx=0;xx<64;xx+=8){g.fillStyle='rgba(0,0,0,.35)';g.fillRect(xx,0,1.4,768)}
+    for(let y=0;y<768;y+=10){g.fillStyle='rgba(0,0,0,.22)';g.fillRect(0,y,64,1);if(Math.random()<.35){g.fillStyle=`rgba(255,${200+Math.random()*40|0},120,${.25+Math.random()*.5})`;g.fillRect((Math.random()*7|0)*8+1,y+2,6,6)}}}
+  else{g.fillStyle=kind==='stone'?'#1c1a24':'#121a2e';g.fillRect(0,0,64,768);
+    for(let y=4;y<768;y+=9)for(let xx=3;xx<64;xx+=8){const r=Math.random();if(r<.4){g.globalAlpha=.5+Math.random()*.5;g.fillStyle=r<.07?'#fff6dc':r<.25?'#ffd27a':'#ff9a3c';g.fillRect(xx,y,5,5)}else{g.globalAlpha=1;g.fillStyle='#0b1020';g.fillRect(xx,y,5,5)}}g.globalAlpha=1}
+  return c}
+const TEX=[tex('glass'),tex('glass'),tex('win'),tex('win'),tex('stone'),tex('win')];
+const SP=78,COLS=15,ROWS=32,CAMY=480;let camZ=0;
+const B=[];
+for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const xc=(c-(COLS-1)/2)*SP;if(Math.abs(xc)<SP*.6)continue;
+  const center=1-Math.min(1,Math.abs(xc)/(SP*5));const tall=Math.random()<.16+center*.18;
+  B.push({x:xc-rnd(20,30),w:rnd(36,56),z:r*SP+rnd(0,14),d:rnd(36,56),h:tall?rnd(300,640):rnd(50,230),t:TEX[Math.random()*TEX.length|0],tone:rnd(.8,1.15),spire:tall&&Math.random()<.5})}
+const STREETS=[-2.5,-1.5,-.5,.5,1.5,2.5].map(k=>k*SP);
+const cars=STREETS.flatMap(sx=>Array.from({length:26},()=>({x:sx+rnd(-6,6),z:rnd(0,ROWS*SP),v:rnd(18,42)*(Math.random()<.5?1:-1)})));
+const stars=Array.from({length:90},()=>[Math.random(),Math.random()*.45,Math.random()*1.3+.3]);
+const clouds=Array.from({length:6},()=>({x:Math.random(),y:rnd(.08,.3),s:rnd(.25,.5),v:rnd(.004,.01)}));
+const P=(px,py,pz)=>{const dz=pz-camZ;return[W/2+px*F/dz,HY-(py-CAMY)*F/dz,dz]};
+const fogc=(c,k)=>`rgba(${c[0]+(78-c[0])*k|0},${c[1]+(52-c[1])*k|0},${c[2]+(70-c[2])*k|0},1)`;
+function frame(ms){const t=ms/1000;if(!still)camZ+=.016*34;
+  /* sky */
+  let g=x.createLinearGradient(0,0,0,HY+40);g.addColorStop(0,'#050a1c');g.addColorStop(.45,'#18214a');g.addColorStop(.78,'#6a3a55');g.addColorStop(.93,'#ff8a3d');g.addColorStop(1,'#ffc46b');
+  x.fillStyle=g;x.fillRect(0,0,W,HY+40);
+  stars.forEach(([sx,sy,r])=>{x.fillStyle=`rgba(255,255,255,${.25+.35*Math.sin(t*1.3+sx*40)**2})`;x.fillRect(sx*W,sy*HY,r,r)});
+  const sun=x.createRadialGradient(W*.7,HY,0,W*.7,HY,W*.45);sun.addColorStop(0,'rgba(255,200,110,.85)');sun.addColorStop(.2,'rgba(255,140,60,.35)');sun.addColorStop(1,'rgba(255,120,40,0)');x.fillStyle=sun;x.fillRect(0,0,W,H);
+  clouds.forEach(c=>{c.x-=c.v*.016;if(c.x<-.4)c.x=1.3;const cx=c.x*W,cy=c.y*H,rw=c.s*W;const cg=x.createRadialGradient(cx,cy,0,cx,cy,rw);cg.addColorStop(0,'rgba(255,190,150,.16)');cg.addColorStop(1,'rgba(255,190,150,0)');x.fillStyle=cg;x.beginPath();x.ellipse(cx,cy,rw,rw*.18,0,0,7);x.fill()});
+  /* ground haze */
+  g=x.createLinearGradient(0,HY,0,H);g.addColorStop(0,'#5a3448');g.addColorStop(.12,'#1d1a33');g.addColorStop(1,'#07091a');x.fillStyle=g;x.fillRect(0,HY,W,H-HY);
+  /* recycle */
+  for(const b of B)if(b.z+b.d<camZ+40)b.z+=ROWS*SP;
+  for(const c of cars){c.z+=c.v*.016;if(c.z<camZ+40)c.z+=ROWS*SP;if(c.z>camZ+ROWS*SP+40)c.z-=ROWS*SP}
+  const FAR=ROWS*SP;
+  /* traffic light streams on avenues */
+  for(const c of cars){const p=P(c.x,0,c.z);if(p[2]<(W<700?60:240)||p[1]>H+5)continue;const k=Math.min(1,p[2]/FAR);x.fillStyle=c.v>0?`rgba(255,70,60,${.9-k*.7})`:`rgba(255,240,200,${.95-k*.7})`;const s=Math.max(.8,2.4-k*2);x.fillRect(p[0]-s/2,p[1]-s/2,s,s)}
+  /* buildings back-to-front */
+  const vis=B.filter(b=>b.z-camZ>(W<700?60:240)).sort((a,b)=>b.z-a.z);
+  for(const b of vis){const z0=b.z,z1=b.z+b.d,x0=b.x,x1=b.x+b.w,h=b.h;const k=Math.min(1,Math.max(0,(z0-camZ-260)/(FAR-260)))**.9;
+    const fl=P(x0,0,z0),fr=P(x1,0,z0),tl=P(x0,h,z0),tr=P(x1,h,z0);if(fr[0]<-200||fl[0]>W+200)continue;
+    /* side wall */
+    const sideX=x1<0?x1:(x0>0?x0:null);
+    if(sideX!==null){const a=P(sideX,0,z0),bb=P(sideX,h,z0),cc=P(sideX,h,z1),dd=P(sideX,0,z1);x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(bb[0],bb[1]);x.lineTo(cc[0],cc[1]);x.lineTo(dd[0],dd[1]);x.closePath();
+      x.fillStyle=fogc(sideX>0?[44,34,52]:[14,18,36],k);x.fill();if(sideX<0){x.fillStyle=`rgba(255,150,70,${.16*(1-k)})`;x.fill()}}
+    /* roof */
+    if(h<CAMY){const a=P(x0,h,z0),bb=P(x1,h,z0),cc=P(x1,h,z1),dd=P(x0,h,z1);x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(bb[0],bb[1]);x.lineTo(cc[0],cc[1]);x.lineTo(dd[0],dd[1]);x.closePath();x.fillStyle=fogc([38,40,64],k);x.fill()}
+    /* facade with windows */
+    const fw=fr[0]-fl[0],fh=fl[1]-tl[1];if(fw>.6){x.drawImage(b.t,0,768-Math.min(768,h*1.35),64,Math.min(768,h*1.35),fl[0],tl[1],fw,fh);
+      x.fillStyle=`rgba(78,52,70,${k*.92})`;x.fillRect(fl[0],tl[1],fw,fh);
+      x.fillStyle=`rgba(255,170,80,${.5*(1-k)})`;x.fillRect(fl[0],tl[1],fw,Math.max(1,fh*.006))}
+    /* spire + aviation light */
+    if(b.spire){const sp=P(x0+b.w/2,h+70,z0+b.d/2),sb=P(x0+b.w/2,h,z0+b.d/2);x.strokeStyle=fogc([150,150,170],k);x.lineWidth=Math.max(.6,2.2*(1-k));x.beginPath();x.moveTo(sb[0],sb[1]);x.lineTo(sp[0],sp[1]);x.stroke();
+      if(Math.sin(t*3+b.x)>.2){x.fillStyle='#ff3030';x.shadowColor='#ff3030';x.shadowBlur=10;x.beginPath();x.arc(sp[0],sp[1],Math.max(1,2.4*(1-k)),0,7);x.fill();x.shadowBlur=0}}
+  }
+  /* atmospheric glow over horizon */
+  g=x.createLinearGradient(0,HY-60,0,HY+90);g.addColorStop(0,'rgba(255,150,80,0)');g.addColorStop(.5,'rgba(255,150,80,.16)');g.addColorStop(1,'rgba(255,150,80,0)');x.fillStyle=g;x.fillRect(0,HY-60,W,150);
+  if(!still)requestAnimationFrame(frame)}
+addEventListener('resize',resize);resize();requestAnimationFrame(frame);
+
+/* private jet flight path */
+const jet=$('#jet');let j0=performance.now();
+function fly(ms){const per=19000,p=((ms-j0)%per)/per,jw=jet.offsetWidth,hh=$('.hero').clientHeight,ww=innerWidth;
+  const xx=ww+40-(ww+jw+120)*p,yy=hh*(innerWidth<700?.15:.1)+Math.sin(p*Math.PI*2)*14+p*hh*.04,s=.82+p*.28,rot=-2.5+Math.sin(p*Math.PI*2)*1.2;
+  jet.style.transform=`translate(${xx}px,${yy}px) scale(${s}) rotate(${rot}deg)`;
+  const on=Math.floor(ms/120)%12===0;jet.querySelector('.strobe').style.opacity=on?1:.15;
+  if(!still)requestAnimationFrame(fly)}
+requestAnimationFrame(fly);
+render();
+}
+</script>
+</body>
+</html>

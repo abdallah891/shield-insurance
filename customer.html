@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060914">
+<title>SHIELD — خدمات الزبائن</title>
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: مكتب استقبال راقي، بخدمك بدون تعقيد
+   IDEA: صالة VIP بالمطار: كل خدمة إلها بوابة، وكل طلب إلو رقم مرجعي بتتابعه
+   PICTURE: لوحة بوابات كبيرة، كل وحدة بتفتح طلبها
+   COLOUR and TYPE: ليلي أزرق غامق مع ذهبي كهرماني، نفس هوية الصفحة الرئيسية
+   LAYOUT: مقدمة قصيرة، البوابات، تابع طلبك، المنتجات، أسئلة، تواصل */
+:root{color-scheme:dark;--bg:#060914;--c1:#ff7a1a;--c2:#ffc23d;--gold:#e9c46a;--t2:rgba(255,255,255,.7);--t3:rgba(255,255,255,.45);--line:rgba(255,255,255,.1);--card:rgba(255,255,255,.045);--ok:#3fb37f;--bad:#e5484d;--spring:cubic-bezier(.34,1.56,.64,1);--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:#fff;font:16px/1.6 'IBM Plex Sans Arabic','Inter',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+html[dir=ltr] body{font-family:'Inter','IBM Plex Sans Arabic',sans-serif}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer}
+.wrap{max-width:1140px;margin:0 auto;padding:0 max(4vw,16px)}
+.top{position:sticky;top:0;z-index:20;background:rgba(6,9,20,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.07)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font:800 17px Cinzel,serif;letter-spacing:5px}.logo svg{width:28px;height:33px;filter:drop-shadow(0 0 12px rgba(255,170,40,.7))}
+.grow{flex:1}
+.lang{display:flex;padding:3px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid var(--line)}
+.lang button{padding:6px 11px;border-radius:9px;font:700 12.5px Inter,sans-serif;color:var(--t2);min-height:34px}.lang button.on{background:linear-gradient(135deg,var(--c2),var(--c1));color:#0a0a12}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:15px;font-weight:700;font-size:15px;transition:transform .35s var(--spring);position:relative;overflow:hidden;white-space:nowrap}
+.btn:active{transform:scale(.95)}
+.btn.gold{color:#0a0a12;background:linear-gradient(135deg,var(--c2),var(--c1));box-shadow:0 12px 30px -14px var(--c1),inset 0 1px 0 rgba(255,255,255,.6)}
+.btn.ghost{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05)}
+.btn.wa{background:linear-gradient(135deg,#2ee07a,#0f9b77);color:#fff}
+.btn.sm{min-height:42px;padding:0 14px;font-size:14px;border-radius:13px}
+/* intro */
+.intro{position:relative;overflow:hidden;padding:clamp(40px,6vw,72px) 0 28px;isolation:isolate}
+.intro::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 90% at 80% 0%,rgba(255,122,26,.35),transparent 60%),radial-gradient(50% 70% at 10% 10%,rgba(40,70,160,.35),transparent 60%)}
+.intro svg.sky{position:absolute;inset-inline:0;bottom:0;width:100%;height:120px;z-index:-1;opacity:.55}
+h1{font-family:'Noto Kufi Arabic','Inter',sans-serif;font-size:clamp(30px,4.6vw,48px);line-height:1.2;text-wrap:balance}
+html[dir=ltr] h1,html[dir=ltr] h2{font-family:'Inter',sans-serif;font-weight:800}
+.intro p{color:var(--t2);max-width:58ch;margin-top:10px;font-size:17px}
+.chip-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:13.5px;color:var(--t2)}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok)}
+/* gates */
+h2{font-family:'Noto Kufi Arabic','Inter',sans-serif;font-size:clamp(23px,3vw,30px);line-height:1.25}
+.sec{padding:30px 0}
+.sec-h{display:flex;align-items:end;gap:12px;margin-bottom:18px;flex-wrap:wrap}.sec-h p{color:var(--t2);flex-basis:100%}
+.gates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.gate{position:relative;isolation:isolate;overflow:hidden;text-align:start;padding:22px;border-radius:26px;min-height:200px;display:flex;flex-direction:column;gap:10px;background:linear-gradient(165deg,color-mix(in srgb,var(--k) 22%,#0b1022),#080b18 75%);border:1px solid color-mix(in srgb,var(--k) 35%,transparent);transition:transform .5s var(--spring),border-color .4s,box-shadow .4s;animation:rise .8s var(--spring) both;animation-delay:calc(var(--i)*70ms)}
+.gate:hover{transform:translateY(-5px);border-color:color-mix(in srgb,var(--k) 70%,transparent);box-shadow:0 24px 50px -24px var(--k)}
+.gate:active{transform:scale(.97)}
+.gate .no{position:absolute;top:18px;inset-inline-end:20px;font:700 11px Inter,sans-serif;letter-spacing:3px;color:var(--t3)}
+.gate .ic{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;color:#0a0a12;background:linear-gradient(135deg,color-mix(in srgb,var(--k) 50%,#fff),var(--k));box-shadow:0 12px 26px -12px var(--k)}
+.gate b{font-size:19px;margin-top:auto}.gate span{color:var(--t2);font-size:14px}
+.gate::after{content:"";position:absolute;inset:-40%;pointer-events:none;background:linear-gradient(115deg,transparent 45%,rgba(255,255,255,.1) 50%,transparent 55%);transform:translateX(-60%);transition:transform 1s var(--ease)}
+.gate:hover::after{transform:translateX(60%)}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+/* track */
+.trackbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px;align-items:start;padding:24px;border-radius:28px;background:var(--card);border:1px solid var(--line)}
+.trackbox form{display:flex;gap:10px;margin-top:12px}
+.inp{width:100%;min-height:52px;border-radius:16px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);padding:0 14px;font-size:16px;font-weight:600;outline:0;transition:border-color .3s,box-shadow .3s}
+.inp:focus{border-color:var(--c2);box-shadow:0 0 0 4px rgba(255,194,61,.18)}
+textarea.inp{min-height:96px;padding:12px 14px;resize:vertical;font-weight:500}select.inp option{background:#121628}
+.result{min-height:120px;border-radius:20px;border:1.5px dashed var(--line);display:grid;place-items:center;padding:18px;color:var(--t3);text-align:center}
+.result.has{border-style:solid;border-color:rgba(255,194,61,.3);background:rgba(255,194,61,.04);place-items:stretch;text-align:start;color:#fff}
+.steps{display:flex;margin-top:16px}
+.stp{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;position:relative;text-align:center;font-size:12px;color:var(--t3)}
+.stp::before{content:"";position:absolute;top:13px;inset-inline-start:calc(-50% + 14px);width:calc(100% - 28px);height:3px;border-radius:3px;background:rgba(255,255,255,.12)}
+.stp:first-child::before{display:none}.stp.done::before{background:linear-gradient(90deg,var(--c1),var(--c2))}
+.stp i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#12162a;border:2px solid rgba(255,255,255,.2);z-index:1;font:800 12px Inter,sans-serif}
+.stp.done i{background:linear-gradient(135deg,var(--c2),var(--c1));border-color:transparent;color:#0a0a12}
+.stp.now{color:#fff;font-weight:700}.stp.now i{box-shadow:0 0 0 6px rgba(255,194,61,.18)}
+.stp.bad i{background:var(--bad);border-color:transparent;color:#fff}
+/* products */
+.prods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.prod{padding:20px;border-radius:24px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.prod h3{font-size:18px;display:flex;align-items:center;gap:9px}.prod h3 i{width:10px;height:10px;border-radius:3px;transform:rotate(45deg);background:var(--k);box-shadow:0 0 10px var(--k)}
+.prod ul{list-style:none;color:var(--t2);font-size:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.prod li::before{content:"·";color:var(--k);font-weight:900;margin-inline-end:7px}
+/* faq */
+details{border-radius:20px;background:var(--card);border:1px solid var(--line);margin-bottom:10px;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:16px 18px;font-weight:700;display:flex;gap:10px;align-items:center;min-height:52px}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";margin-inline-start:auto;font-size:22px;color:var(--c2);transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}details p{padding:0 18px 16px;color:var(--t2)}
+.contact{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:22px;border-radius:26px;background:linear-gradient(135deg,rgba(37,211,102,.12),rgba(37,211,102,.03));border:1px solid rgba(37,211,102,.3)}
+.contact p{flex:1;color:var(--t2)}.contact b{color:#fff;font-family:Inter,sans-serif;direction:ltr;unicode-bidi:isolate}
+footer{margin-top:40px;padding:24px 0 34px;text-align:center;color:var(--t3);font-size:13px;border-top:1px solid rgba(255,255,255,.06)}
+/* modal */
+.modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:fade .3s both}
+@keyframes fade{from{opacity:0}}
+.sheet{position:relative;width:min(580px,100%);max-height:92dvh;overflow:auto;padding:24px 20px;border-radius:28px;background:#0d1122;border:1px solid rgba(255,194,61,.22);box-shadow:0 40px 80px -30px #000;animation:pop .55s var(--spring) both}
+@keyframes pop{from{opacity:0;transform:translateY(30px) scale(.95)}}
+@media(max-width:600px){.modal{place-items:end stretch;padding:0}.sheet{border-radius:28px 28px 0 0;animation:up .5s var(--spring) both}@keyframes up{from{transform:translateY(100%)}}}
+.sheet-h{display:flex;align-items:center;gap:10px}.sheet-h h2{flex:1;font-size:22px}
+.x{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.07)}
+.sheet .sub{color:var(--t2);font-size:14.5px;margin-top:4px}
+.fld{display:flex;flex-direction:column;gap:7px;margin-top:14px}.fld label{font-size:13px;font-weight:600;color:var(--t2)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:42px;padding:0 14px;border-radius:13px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-weight:600;font-size:14px;transition:all .35s var(--spring)}
+.chip.on{background:linear-gradient(135deg,var(--c2),var(--c1));color:#0a0a12;border-color:transparent}
+.done{text-align:center;padding:16px 0 4px}
+.done .ck{width:84px;height:84px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#69f0ae,#00c853);box-shadow:0 0 50px -6px #00e676;animation:pop .7s var(--spring) both}
+.ref{display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding:10px 16px;border-radius:16px;border:1px dashed rgba(255,194,61,.5);background:rgba(255,194,61,.08);font:800 22px Inter,sans-serif;letter-spacing:2px;color:var(--c2)}
+.done p{color:var(--t2);margin-top:6px}
+.toast{position:fixed;z-index:80;top:16px;left:50%;transform:translateX(-50%);padding:12px 18px;border-radius:16px;background:#1a1a2a;border:1px solid rgba(255,194,61,.35);font-weight:600;font-size:14.5px;animation:pop .5s var(--spring) both;max-width:92vw}
+@media(max-width:860px){.gates{grid-template-columns:repeat(2,minmax(0,1fr))}.prods{grid-template-columns:repeat(2,minmax(0,1fr))}.trackbox{grid-template-columns:1fr}}
+@media(max-width:560px){.gates,.prods,.grid2{grid-template-columns:1fr}.gate{min-height:0}.logo span{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html"><svg viewBox="0 0 60 70"><use href="#sh"/></svg><span>SHIELD</span></a>
+  <span class="grow"></span>
+  <div class="lang"><button data-lang="ar">عربي</button><button data-lang="en">EN</button></div>
+  <a class="btn sm ghost" href="index.html" data-t="home"></a>
+</div></header>
+
+<section class="intro"><div class="wrap">
+  <h1 data-t="h1"></h1><p data-t="introP"></p>
+  <div class="chip-row"><span class="pill"><i></i><span data-t="p1"></span></span><span class="pill"><i></i><span data-t="p2"></span></span><span class="pill"><i></i><span data-t="p3"></span></span></div>
+</div>
+<svg class="sky" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path fill="#0b1124" d="M0 120V80h40V50h30v30h20V20h36v60h24V60h30v20h22V35h40v45h30V10h34v70h20V55h28v25h40V40h26v40h30V25h44v55h20V65h26v15h34V30h30v50h24V5h40v75h22V50h30v30h36V45h28v35h30V20h34v60h20V60h40v20h30V35h26v45h40V50h30v30h28V15h36v65h22V55h34v25h24V40h30v40h26V60h40v60z"/></svg>
+</section>
+
+<main class="wrap">
+  <section class="sec"><div class="sec-h"><h2 data-t="gatesH"></h2><p data-t="gatesP"></p></div><div class="gates" id="gates"></div></section>
+  <section class="sec" id="track"><div class="trackbox">
+    <div><h2 data-t="trH"></h2><p style="color:var(--t2);margin-top:6px" data-t="trP"></p>
+      <form id="tf" novalidate><input class="inp" id="tref" dir="ltr" placeholder="SH-XXXXX" autocomplete="off" style="text-transform:uppercase"><button class="btn gold" data-t="trB"></button></form></div>
+    <div class="result" id="tres" aria-live="polite"></div>
+  </div></section>
+  <section class="sec" id="products"><div class="sec-h"><h2 data-t="prH"></h2></div><div class="prods" id="prods"></div></section>
+  <section class="sec"><div class="sec-h"><h2 data-t="faqH"></h2></div><div id="faq"></div></section>
+  <section class="sec"><div class="contact"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#25d366" stroke-width="2"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/></svg><p><span data-t="ctP"></span><br><b id="ph"></b></p><a class="btn wa" id="wa" target="_blank" rel="noopener" data-t="ctB"></a></div></section>
+</main>
+<footer><span data-t="foot"></span></footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#ff7a1a"/></linearGradient>
+  <g id="sh"><path d="M30 2 L56 11 V33 C56 50 45 61 30 68 C15 61 4 50 4 33 V11 Z" fill="url(#gg)"/><path d="M30 2 V68 C15 61 4 50 4 33 V11 Z" fill="#fff" opacity=".2"/><path d="M30 8 L50 15 V33 C50 46 42 55 30 61 C18 55 10 46 10 33 V15 Z" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="1.2"/></g>
+</defs></svg>
+
+<script src="shield-data.js"></script>
+<script>
+{
+const SD=window.SHIELD_DATA,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let lang=(()=>{try{return localStorage.getItem('shield_lang')||'ar'}catch{return'ar'}})();
+const IC={quote:'<path d="M9 14l2 2 4-4"/><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5z"/><path d="M14 2v6h6"/>',renew:'<path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M8 16H3v5"/>',
+ claim:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4M12 16h.01"/>',end:'<path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>',track:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',wa:'<path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/>'};
+const T={
+ar:{home:'الرئيسية',h1:'خدمات الزبائن',introP:'كل اللي بتحتاجه من SHIELD، مباشرة وبدون تسجيل دخول. اختار الخدمة، عبّي طلب قصير، وبيوصل لفريقنا بنفس اللحظة.',p1:'بدون حساب',p2:'رقم مرجعي لكل طلب',p3:'رد سريع على واتساب',
+ gatesH:'شو بتحب نعملك اليوم؟',gatesP:'كل خدمة إلها بوابة. اكبس وابدأ.',
+ gates:[['quote','#ffc23d','اطلب عرض سعر','سيارات، سفر، ممتلكات وعمال، VIP'],['renew','#3fb37f','جدّد بوليصتك','قبل ما تخلص، بنجهزلك عرض التجديد'],['claim','#ff7a1a','بلّغ عن حادث','قدّم مطالبة وإحنا بنتابعها مع الشركة'],['end','#7d8fd8','اطلب ملحق','تعديل مركبة، إضافة سائق، رهن…'],['track','#3fb6c9','تابع طلبك','بالرقم المرجعي اللي وصلك'],['wa','#25d366','احكي معنا','واتساب مباشر مع الفريق']],
+ trH:'تابع طلبك',trP:'اكتب الرقم المرجعي اللي ظهرلك بعد ما بعتت الطلب.',trB:'بحث',trEmpty:'النتيجة بتظهر هون',trNo:'ما لقينا طلب بهالرقم. تأكد من الرقم أو راسلنا.',
+ prH:'منتجاتنا',ask:'اطلب عرض سعر',
+ prods:[['car','#ff8a1a','تأمين السيارات',['إلزامي، ضد الغير، شامل','النظامين الفلسطيني والإسرائيلي','ملاحق وتعديلات','متابعة المطالبة']],['travel','#3fb6c9','تأمين السفر',['شنغن وعالمي','عمرة وحج','علاج طارئ بالخارج','إلغاء الرحلة والأمتعة']],['property','#c8894a','الممتلكات والعمال',['منازل ومحلات','حريق وسرقة ومياه','إصابات عمل','مسؤولية مدنية']],['vip','#ffc23d','تأمين VIP',['تغطيات أوسع','علاج بالخارج','مدير حساب خاص','أولوية بالمطالبات']]],
+ faqH:'أسئلة بتتكرر',faq:[['شو بحتاج لما أبلّغ عن حادث؟','بشكل عام: صورة الهوية والرخصة، رخصة المركبة، صور الحادث، ورقم البوليصة إذا معك. بعض الحالات بتحتاج تقرير شرطة. فريقنا بيحكيلك بالضبط شو ناقص حسب شركة التأمين.'],['قديش بياخد الرد على طلبي؟','الطلب بيوصل للفريق فوراً، وبنتواصل معك بأقرب وقت خلال ساعات الدوام.'],['بقدر أطلب ملحق بدون ما أجي عالمكتب؟','أكيد. اطلبه من هون، وبنرسله لشركة التأمين، وبنبلغك أول ما ينعتمد وإذا في فرق بالقسط.']],
+ ctP:'محتاج مساعدة؟ فريق SHIELD جاهز على واتساب',ctB:'واتساب',foot:'© 2026 SHIELD INSURANCE · نسخة تجريبية: الطلبات بتنحفظ على هالمتصفح لحد ما نربط قاعدة البيانات',
+ name:'الاسم الكامل',phone:'رقم الجوال',type:'نوع التأمين',sys:'النظام',cover:'التغطية',make:'السيارة والموديل',year:'سنة الصنع',dest:'وجهة السفر',notes:'ملاحظات',policy:'رقم البوليصة (إذا معك)',send:'إرسال الطلب',req:'عبّي الحقول المطلوبة',
+ what:'شو صار؟',date:'التاريخ',kind:'نوع التعديل',details:'التفاصيل: شو بدك تغيّر؟',eff:'من تاريخ',
+ qT:'اطلب عرض سعر',qS:'عبّي الطلب وبنرجعلك بأفضل عرض.',rT:'جدّد بوليصتك',rS:'بنجهزلك عرض التجديد وبنتواصل معك.',cT:'بلّغ عن حادث',cS:'احكيلنا شو صار، وفريقنا رح يتابع معك ومع شركة التأمين.',eT:'اطلب ملحق',eS:'اطلب أي تعديل على بوليصتك.',
+ doneT:'وصل طلبك',doneP:'احتفظ بالرقم المرجعي لتتابع طلبك. فريق SHIELD رح يتواصل معك قريباً.',copy:'نسخ',copied:'انتسخ',close:'تمام',sendWa:'ابعت الرقم على واتساب',
+ types:{car:'سيارات',travel:'سفر',property:'ممتلكات وعمال',vip:'VIP'},sysO:[['ps','فلسطيني'],['il','إسرائيلي']],covO:{ps:['إلزامي','ضد الغير','شامل'],il:['إجباري (חובה)',"طرف ثالث (צד ג')",'شامل (מקיף)']},
+ st:{lead:['استلمنا الطلب','تم التواصل','عرض السعر','تم'],claim:['استلمناها','قيد المراجعة','بانتظار أوراق','موافق عليها','تم الدفع'],end:['طلب جديد','مُرسل للشركة','معتمد'],renew:['استلمنا الطلب','قيد التجهيز','تم']},rejected:'مرفوض',kinds:{lead:'طلب عرض سعر',claim:'مطالبة',end:'طلب ملحق',renew:'طلب تجديد'}},
+en:{home:'Home',h1:'Customer services',introP:'Everything you need from SHIELD, directly and without signing in. Pick a service, fill in a short request, and it reaches our team instantly.',p1:'No account needed',p2:'A reference number for every request',p3:'Fast replies on WhatsApp',
+ gatesH:'What can we do for you today?',gatesP:'Every service has its own gate. Tap to start.',
+ gates:[['quote','#ffc23d','Request a quote','Motor, travel, property & workers, VIP'],['renew','#3fb37f','Renew your policy','Before it ends, we prepare your renewal'],['claim','#ff7a1a','Report an accident','File a claim and we follow up with the insurer'],['end','#7d8fd8','Request an endorsement','Vehicle change, add driver, lien…'],['track','#3fb6c9','Track a request','With the reference number you received'],['wa','#25d366','Talk to us','Direct WhatsApp with the team']],
+ trH:'Track your request',trP:'Enter the reference number you received after sending your request.',trB:'Search',trEmpty:'The result appears here',trNo:'No request with this number. Check it or message us.',
+ prH:'Our products',ask:'Request a quote',
+ prods:[['car','#ff8a1a','Motor insurance',['Compulsory, third party, comprehensive','Palestinian and Israeli systems','Endorsements and changes','Claim follow-up']],['travel','#3fb6c9','Travel insurance',['Schengen and worldwide','Umrah and Hajj','Emergency medical abroad','Trip cancellation and baggage']],['property','#c8894a','Property & workers',['Homes and shops','Fire, theft and water','Workplace injury','Third-party liability']],['vip','#ffc23d','VIP insurance',['Wider cover','Treatment abroad','A dedicated account manager','Priority claims']]],
+ faqH:'Frequent questions',faq:[['What do I need to report an accident?','Generally: your ID and licence, the vehicle licence, photos of the accident, and your policy number if you have it. Some cases need a police report. Our team tells you exactly what is missing for your insurer.'],['How long until I hear back?','Your request reaches the team instantly, and we contact you as soon as possible during working hours.'],['Can I request an endorsement without visiting the office?','Yes. Request it here; we send it to the insurer and tell you once it is approved and whether the premium changes.']],
+ ctP:'Need help? The SHIELD team is on WhatsApp',ctB:'WhatsApp',foot:'© 2026 SHIELD INSURANCE · Demo: requests are stored in this browser until the database is connected',
+ name:'Full name',phone:'Mobile number',type:'Insurance type',sys:'System',cover:'Cover',make:'Car make & model',year:'Year',dest:'Destination',notes:'Notes',policy:'Policy number (if you have it)',send:'Send request',req:'Please fill in the required fields',
+ what:'What happened?',date:'Date',kind:'Type of change',details:'Details: what should change?',eff:'From date',
+ qT:'Request a quote',qS:'Fill in the request and we will come back with the best offer.',rT:'Renew your policy',rS:'We will prepare your renewal offer and contact you.',cT:'Report an accident',cS:'Tell us what happened; our team will follow up with you and the insurer.',eT:'Request an endorsement',eS:'Request any change to your policy.',
+ doneT:'Request received',doneP:'Keep the reference number to track your request. The SHIELD team will contact you shortly.',copy:'Copy',copied:'Copied',close:'Done',sendWa:'Send the number on WhatsApp',
+ types:{car:'Motor',travel:'Travel',property:'Property & workers',vip:'VIP'},sysO:[['ps','Palestinian'],['il','Israeli']],covO:{ps:['Compulsory','Third party','Comprehensive'],il:['Compulsory (Chova)','Third party (Tzad G)','Comprehensive (Makif)']},
+ st:{lead:['Received','Contacted','Quote sent','Done'],claim:['Received','Under review','Awaiting documents','Approved','Paid'],end:['Requested','Sent to insurer','Approved'],renew:['Received','In progress','Done']},rejected:'Rejected',kinds:{lead:'Quote request',claim:'Claim',end:'Endorsement request',renew:'Renewal request'}}};
+const L=()=>T[lang];
+const today=()=>SD.iso(new Date());
+const waUrl=txt=>`https://wa.me/${SD.OFFICE.wa}?text=${encodeURIComponent(txt)}`;
+const toast=t=>{const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2800)};
+const newRef=()=>'SH-'+Array.from({length:5},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.random()*32|0]).join('');
+const normPh=p=>String(p||'').replace(/\D/g,'').replace(/^(970|972)/,'0');
+
+function render(){const l=L();document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.title='SHIELD — '+l.h1;
+  $$('[data-t]').forEach(e=>e.textContent=l[e.dataset.t]);$$('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
+  $('#gates').innerHTML=l.gates.map(([k,c,b,s],i)=>`<button class="gate" data-g="${k}" style="--k:${c};--i:${i}"><span class="no">0${i+1}</span><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg></span><b>${esc(b)}</b><span>${esc(s)}</span></button>`).join('');
+  $('#prods').innerHTML=l.prods.map(([k,c,h,li])=>`<div class="prod" style="--k:${c}"><h3><i></i>${esc(h)}</h3><ul>${li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><button class="btn sm ghost" data-q="${k}">${esc(l.ask)}</button></div>`).join('');
+  $('#faq').innerHTML=l.faq.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+  if(!$('#tres').classList.contains('has'))$('#tres').textContent=l.trEmpty;
+  $('#ph').textContent=SD.OFFICE.phone;$('#wa').href=waUrl('SHIELD');
+  try{localStorage.setItem('shield_lang',lang)}catch{}}
+$$('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;render()});
+
+/* ---------- modal & forms ---------- */
+function modal(html){const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="scrim"></div><div class="sheet" role="dialog" aria-modal="true">${html}</div>`;document.body.appendChild(m);
+  const close=()=>m.remove();m.querySelector('.scrim').onclick=close;m.addEventListener('click',e=>{if(e.target.closest('[data-x]'))close()});
+  const k=e=>{if(e.key==='Escape'){close();removeEventListener('keydown',k)}};addEventListener('keydown',k);setTimeout(()=>m.querySelector('input,textarea')?.focus({preventScroll:true}),350);return m}
+const head=(t,s)=>`<div class="sheet-h"><h2>${t}</h2><button class="x" data-x aria-label="Close">✕</button></div><p class="sub">${s}</p>`;
+const F=(id,label,attrs='',full=true)=>`<div class="fld"><label for="${id}">${label}</label><input class="inp" id="${id}" ${attrs}></div>`;
+const base=()=>`<div class="grid2">${F('fn',L().name+' *')}${F('fp',L().phone+' *','inputmode="tel" dir="ltr"')}</div>`;
+const typeChips=ty=>`<div class="fld"><label>${L().type}</label><div class="chips" id="fty">${Object.entries(L().types).map(([k,l])=>`<button type="button" class="chip ${k===ty?'on':''}" data-v="${k}">${l}</button>`).join('')}</div></div>`;
+function need(m,ids){let ok=true;ids.forEach(id=>{const e=m.querySelector('#'+id);if(!e.value.trim()){ok=false;e.style.borderColor='#e5484d'}});if(!ok)toast(L().req);return ok}
+const g=(m,id)=>m.querySelector('#'+id)?.value?.trim()||'';
+function save(fn,act){const D=SD.load();fn(D);D.activity=D.activity||[];D.activity.unshift({id:SD.uid(),ts:Date.now(),by:'visitor-'+Date.now(),byName:act.byName,role:'client',action:act.action,col:act.col,title:act.title,extra:act.extra||''});if(D.activity.length>300)D.activity.length=300;SD.save(D);return D}
+function matchClient(D,phone){const p=normPh(phone);return p?D.clients.find(c=>normPh(c.phone)===p):null}
+function done(m,ref){m.querySelector('.sheet').innerHTML=`<div class="done"><div class="ck"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0a0a12" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div><h2>${L().doneT}</h2><div class="ref"><span>${ref}</span><button class="btn sm ghost" id="cp">${L().copy}</button></div><p>${L().doneP}</p>
+  <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px"><a class="btn wa" target="_blank" rel="noopener" href="${waUrl('SHIELD — '+ref)}">${L().sendWa}</a><button class="btn gold" data-x>${L().close}</button></div></div>`;
+  m.querySelector('#cp').onclick=e=>{navigator.clipboard?.writeText(ref).then(()=>{e.target.textContent=L().copied}).catch(()=>{})}}
+function form(kind,preset){const l=L();let ty=preset||'car',sys='ps';const titles={quote:[l.qT,l.qS],renew:[l.rT,l.rS],claim:[l.cT,l.cS],end:[l.eT,l.eS]}[kind];
+  let body=base();
+  if(kind==='quote')body=typeChips(ty)+body+`<div id="fx"></div>`+`<div class="fld"><label for="fno">${l.notes}</label><textarea class="inp" id="fno"></textarea></div>`;
+  if(kind==='renew')body+=typeChips(ty)+F('fpol',l.policy,'dir="ltr"')+`<div class="fld"><label for="fno">${l.notes}</label><textarea class="inp" id="fno"></textarea></div>`;
+  if(kind==='claim')body+=typeChips(ty)+F('fpol',l.policy,'dir="ltr"')+F('fw',l.what+' *')+F('fd',l.date,`type="date" value="${today()}"`)+`<div class="fld"><label for="fno">${l.notes}</label><textarea class="inp" id="fno"></textarea></div>`;
+  if(kind==='end')body+=F('fpol',l.policy,'dir="ltr"')+`<div class="fld"><label for="fk">${l.kind}</label><select class="inp" id="fk">${SD.END_TYPES.map(t=>`<option value="${t[0]}">${lang==='ar'?t[1]:t[2]}</option>`).join('')}</select></div><div class="fld"><label for="fdt">${l.details} *</label><textarea class="inp" id="fdt"></textarea></div>`+F('fe',l.eff,`type="date" value="${today()}"`);
+  const m=modal(head(...titles)+`<form id="ff" novalidate>${body}<button class="btn gold" style="width:100%;margin-top:18px">${l.send}</button></form>`);
+  const extra=()=>{const x=m.querySelector('#fx');if(!x)return;if(ty==='car'){x.innerHTML=`<div class="fld"><label>${l.sys}</label><div class="chips" id="fsys">${l.sysO.map(([k,n])=>`<button type="button" class="chip ${k===sys?'on':''}" data-v="${k}">${n}</button>`).join('')}</div></div><div class="grid2"><div class="fld"><label for="fc">${l.cover}</label><select class="inp" id="fc">${l.covO[sys].map(o=>`<option>${o}</option>`).join('')}</select></div>${F('fy',l.year,'inputmode="numeric" dir="ltr" maxlength="4"')}</div>${F('fm',l.make)}`;
+      x.querySelectorAll('#fsys .chip').forEach(b=>b.onclick=()=>{sys=b.dataset.v;extra()})}else if(ty==='travel')x.innerHTML=F('fdst',l.dest);else x.innerHTML=''};
+  m.querySelectorAll('#fty .chip').forEach(b=>b.onclick=()=>{ty=b.dataset.v;m.querySelectorAll('#fty .chip').forEach(z=>z.classList.toggle('on',z===b));extra()});extra();
+  m.querySelector('#ff').onsubmit=e=>{e.preventDefault();const req=['fn','fp'].concat(kind==='claim'?['fw']:kind==='end'?['fdt']:[]);if(!need(m,req))return;
+    const ref=newRef(),name=g(m,'fn'),phone=g(m,'fp'),pol=g(m,'fpol'),notes=g(m,'fno'),now=Date.now(),TA=T.ar.types;
+    if(kind==='quote'){const parts=[ty==='car'?`${sys==='ps'?'فلسطيني':'إسرائيلي'} · ${g(m,'fc')} · ${g(m,'fm')} ${g(m,'fy')}`:'',ty==='travel'?g(m,'fdst'):'',notes].filter(Boolean).join(' — ');
+      save(D=>{D.leads=D.leads||[];D.leads.unshift({id:SD.uid(),ref,name,phone,interest:ty,source:'صفحة الخدمات',stage:'new',notes:`${ref} · ${parts}`,createdAt:now})},{byName:name,action:'quote_req',col:'leads',title:`${name} (${TA[ty]}) · ${ref}`})}
+    if(kind==='renew')save(D=>{const c=matchClient(D,phone);D.tasks=D.tasks||[];D.tasks.unshift({id:SD.uid(),ref,title:`طلب تجديد ${ref}: ${name} — ${TA[ty]}${pol?' · '+pol:''}`,assignee:'staff',priority:'high',status:'todo',due:SD.D(1),details:`الجوال: ${phone}${c?' · زبون مسجّل':''}${notes?' — '+notes:''}`,createdAt:now})},{byName:name,action:'renew_req',col:'policies',title:`${name} — ${TA[ty]} · ${ref}`});
+    if(kind==='claim')save(D=>{const c=matchClient(D,phone);D.claims.unshift({id:SD.uid(),ref,clientId:c?.id||'',clientName:name,phone,type:ty,title:g(m,'fw'),status:'new',amount:0,amountCur:'ILS',date:g(m,'fd'),policyNo:pol,notes,fromPortal:true,createdAt:now})},{byName:name,action:'claim_req',col:'claims',title:`${g(m,'fw')} (${name}) · ${ref}`});
+    if(kind==='end'){const kd=g(m,'fk'),kl=SD.END_TYPES.find(t=>t[0]===kd)[1];save(D=>{const c=matchClient(D,phone);D.endorsements=D.endorsements||[];D.endorsements.unshift({id:SD.uid(),ref,clientId:c?.id||'',clientName:name,phone,policyNo:pol,kind:kd,status:'requested',effective:g(m,'fe'),premiumDiff:0,premiumDiffCur:'ILS',details:g(m,'fdt'),fromPortal:true,createdAt:now})},{byName:name,action:'end_req',col:'endorsements',title:`${kl} — ${name} · ${ref}`})}
+    done(m,ref)}}
+
+/* ---------- tracking by reference ---------- */
+function stepper(labels,idx,bad){return`<div class="steps">${labels.map((s,j)=>`<div class="stp ${j<idx||(j===idx&&idx===labels.length-1)?'done':''} ${j===idx&&idx<labels.length-1&&!bad?'now':''} ${bad&&j===idx?'bad':''}"><i>${j<idx||(idx===labels.length-1&&!bad)?'✓':j+1}</i>${esc(s)}</div>`).join('')}</div>`}
+$('#tf').onsubmit=e=>{e.preventDefault();const ref=$('#tref').value.trim().toUpperCase();const box=$('#tres');if(!ref)return;const D=SD.load(),l=L();let html='';
+  const cl=D.claims.find(x=>x.ref===ref),en=(D.endorsements||[]).find(x=>x.ref===ref),ld=(D.leads||[]).find(x=>x.ref===ref),tk=(D.tasks||[]).find(x=>x.ref===ref);
+  if(cl){const o=['new','review','docs','approved','paid'],bad=cl.status==='rejected';html=`<b>${l.kinds.claim} · ${esc(cl.title)}</b>`+stepper(l.st.claim,bad?2:o.indexOf(cl.status),bad)+(bad?`<p style="color:#ff8a9b;margin-top:10px">${l.rejected}</p>`:'')}
+  else if(en){const o=['requested','sent','approved'],bad=en.status==='rejected';html=`<b>${l.kinds.end}</b>`+stepper(l.st.end,bad?1:o.indexOf(en.status),bad)+(bad?`<p style="color:#ff8a9b;margin-top:10px">${l.rejected}</p>`:'')}
+  else if(ld){const o=['new','contacted','quoted','won'];html=`<b>${l.kinds.lead} · ${esc(ld.name)}</b>`+stepper(l.st.lead,ld.stage==='lost'?0:Math.max(0,o.indexOf(ld.stage)),ld.stage==='lost')}
+  else if(tk){const o=['todo','doing','done'];html=`<b>${l.kinds.renew}</b>`+stepper(l.st.renew,o.indexOf(tk.status),false)}
+  if(html){box.className='result has';box.innerHTML=`<div><span style="font:800 13px Inter,sans-serif;color:var(--c2);letter-spacing:2px">${esc(ref)}</span><br>${html}</div>`}else{box.className='result';box.textContent=l.trNo}};
+
+document.addEventListener('click',e=>{const t=e.target.closest('[data-g],[data-q]');if(!t)return;
+  if(t.dataset.q)return form('quote',t.dataset.q);const k=t.dataset.g;
+  if(k==='track'){$('#track').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('#tref').focus({preventScroll:true}),500)}
+  else if(k==='wa'){const a=document.createElement('a');a.href=waUrl('SHIELD');a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
+  else form(k)});
+render();
+const hq=(location.hash||'').match(/^#quote(?:-(car|travel|property|vip))?$/);if(hq)form('quote',hq[1]||'car');
+}
+</script>
+</body>
+</html>
